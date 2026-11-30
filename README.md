@@ -1,6 +1,6 @@
-# OpenShelf
+# TinBrains
 
-OpenShelf is a fullstack web application designed to help users discover, organize and manage academic and educational resources across multiple fields of knowledge, including science, technology and the arts.
+TinBrains is a fullstack web application designed to help users discover, organize and manage academic and educational resources across multiple fields of knowledge, including science, technology and the arts.
 
 ## Objectives
 
