@@ -1,30 +1,32 @@
 package com.tinbrains.backend.services;
 
-import com.tinbrains.backend.models.AcademicPaper;
-import com.tinbrains.backend.repositories.AcademicPaperRepository;
 
-public class AcademicPaperService extends EntityService<AcademicPaperRepository, AcademicPaper> {
+
+import com.tinbrains.backend.models.Work;
+import com.tinbrains.backend.repositories.WorkRepository;
+
+public class WorkService extends EntityService<WorkRepository, Work> {
 
 	@Override
-	public AcademicPaper create(AcademicPaper e) {
+	public Work create(Work e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public AcademicPaper read(Long id) {
+	public Work read(Long id) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public Iterable<AcademicPaper> getAll() {
+	public Iterable<Work> getAll() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public AcademicPaper update(AcademicPaper e) {
+	public Work update(Work e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
