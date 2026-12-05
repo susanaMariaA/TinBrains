@@ -1,37 +1,35 @@
 package com.tinbrains.backend.repositories;
 
+import java.util.HashMap;
+
 import com.tinbrains.backend.models.Work;
 
 public class WorkRepository extends EntityRepository<Work> {
+	HashMap<Long, Work> whm = new HashMap<Long, Work>();
 
 	@Override
 	public Work create(Work e) {
-		// TODO Auto-generated method stub
-		return null;
+		return whm.put(e.getId(), e);
 	}
 
 	@Override
 	public Work read(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+		return whm.get(id);
 	}
 
 	@Override
 	public Iterable<Work> getAll() {
-		// TODO Auto-generated method stub
-		return null;
+		return whm.values();
 	}
 
 	@Override
 	public Work update(Work e) {
-		// TODO Auto-generated method stub
-		return null;
+		return whm.put(e.getId(), e);
 	}
 
 	@Override
 	public void delete(long id) {
-		// TODO Auto-generated method stub
-		
+		whm.remove(id);
 	}
 
 }

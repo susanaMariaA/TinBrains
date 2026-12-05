@@ -1,40 +1,34 @@
 package com.tinbrains.backend.services;
 
-
-
 import com.tinbrains.backend.models.Work;
 import com.tinbrains.backend.repositories.WorkRepository;
 
 public class WorkService extends EntityService<WorkRepository, Work> {
+	WorkRepository wr = new WorkRepository();
 
 	@Override
 	public Work create(Work e) {
-		// TODO Auto-generated method stub
-		return null;
+		return wr.create(e);
 	}
 
 	@Override
 	public Work read(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+		return wr.read(id);
 	}
 
 	@Override
 	public Iterable<Work> getAll() {
-		// TODO Auto-generated method stub
-		return null;
+		return wr.getAll();
 	}
 
 	@Override
 	public Work update(Work e) {
-		// TODO Auto-generated method stub
-		return null;
+		return wr.update(e);
 	}
 
 	@Override
 	public void delete(long id) {
-		// TODO Auto-generated method stub
-		
+		wr.delete(id);
 	}
 
 }

@@ -7,6 +7,7 @@ import com.tinbrains.backend.repositories.WorkRepository;
 import com.tinbrains.backend.services.WorkService;
 
 public class WorkController extends EntityController<WorkService, WorkRepository, WorkConverter, Work, WorkDTO> {
+	WorkService ws = new WorkService();
 
 	public WorkController(WorkService service, WorkConverter converter) {
 		super(service, converter);
@@ -14,32 +15,31 @@ public class WorkController extends EntityController<WorkService, WorkRepository
 
 	@Override
 	public WorkDTO create(WorkDTO entity) {
-		// TODO Auto-generated method stub
-		return null;
+		ws.create(converter.toEntity(entity));
+		return entity;
 	}
 
 	@Override
 	public Iterable<WorkDTO> getAll() {
-		// TODO Auto-generated method stub
-		return null;
+		Iterable<Work> works = ws.getAll();
+		return converter.toDTO(works);
 	}
 
 	@Override
 	public WorkDTO read(long id) {
-		// TODO Auto-generated method stub
-		return null;
+		Work work = ws.read(id);
+		return converter.toDTO(work);
 	}
 
 	@Override
 	public WorkDTO update(WorkDTO entity) {
-		// TODO Auto-generated method stub
-		return null;
+		ws.update(converter.toEntity(entity));
+		return entity;
 	}
 
 	@Override
 	public void delete(long id) {
-		// TODO Auto-generated method stub
-		
+		ws.delete(id);
 	}
 
 }

@@ -1,5 +1,9 @@
 package com.tinbrains.backend.models.DTOs;
 
-public class EntityDTO {
+import com.tinbrains.backend.models._Entity;
 
+public class EntityDTO extends _Entity {
+	EntityDTO() {
+		super();
+	}
 }

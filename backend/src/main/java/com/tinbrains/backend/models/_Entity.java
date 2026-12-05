@@ -1,6 +1,10 @@
 package com.tinbrains.backend.models;
 
+
+
 public abstract class _Entity {
+
+	
 	private Long id;
 
 	public Long getId() {
