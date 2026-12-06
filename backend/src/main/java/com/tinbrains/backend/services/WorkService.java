@@ -30,5 +30,4 @@ public class WorkService extends EntityService<WorkRepository, Work> {
 	public void delete(long id) {
 		wr.delete(id);
 	}
-
 }
