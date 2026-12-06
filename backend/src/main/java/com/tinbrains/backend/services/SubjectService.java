@@ -1,5 +1,7 @@
 package com.tinbrains.backend.services;
 
+import java.util.List;
+
 import com.tinbrains.backend.models._Subject;
 import com.tinbrains.backend.repositories.SubjectRepository;
 
@@ -17,7 +19,7 @@ public class SubjectService extends EntityService<SubjectRepository, _Subject>{
 	}
 
 	@Override
-	public Iterable<_Subject> getAll() {
+	public List<_Subject> getAll() {
 		return repository.getAll();
 	}
 

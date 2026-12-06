@@ -1,5 +1,7 @@
 package com.tinbrains.backend.models.converters;
 
+import java.util.List;
+
 import java.util.ArrayList;
 
 import com.tinbrains.backend.models._Subject;
@@ -32,8 +34,8 @@ public class SubjectConverter extends EntityConverter<_Subject, SubjectDTO> {
 	}
 
 	@Override
-	public Iterable<_Subject> toEntity(Iterable<SubjectDTO> dtos) {
-		Iterable<_Subject> subjects = new ArrayList<>();
+	public List<_Subject> toEntity(List<SubjectDTO> dtos) {
+		List<_Subject> subjects = new ArrayList<>();
 		for (SubjectDTO dto : dtos) {
 			_Subject subject = toEntity(dto);
 			((ArrayList<_Subject>) subjects).add(subject);
@@ -42,8 +44,8 @@ public class SubjectConverter extends EntityConverter<_Subject, SubjectDTO> {
 	}
 
 	@Override
-	public Iterable<SubjectDTO> toDTO(Iterable<_Subject> entities) {
-		Iterable<SubjectDTO> dtos = new ArrayList<>();
+	public List<SubjectDTO> toDTO(List<_Subject> entities) {
+		List<SubjectDTO> dtos = new ArrayList<>();
 		for (_Subject entity : entities) {
 			SubjectDTO dto = toDTO(entity);
 			((ArrayList<SubjectDTO>) dtos).add(dto);

@@ -1,5 +1,7 @@
 package com.tinbrains.backend.models.converters;
 
+import java.util.List;
+
 import java.util.ArrayList;
 
 import com.tinbrains.backend.models.WorkFile;
@@ -8,8 +10,8 @@ import com.tinbrains.backend.models.DTOs.WorkFileDTO;
 public class WorkFileConverter extends EntityConverter<WorkFile, WorkFileDTO> {
 
 	@Override
-	public Iterable<WorkFile> toEntity(Iterable<WorkFileDTO> dtos) {
-		Iterable<WorkFile> workFiles = new ArrayList<>();
+	public List<WorkFile> toEntity(List<WorkFileDTO> dtos) {
+		List<WorkFile> workFiles = new ArrayList<>();
 		for (WorkFileDTO workFileDTO : dtos) {
 			WorkFile workFile = new WorkFile();
 			workFile.setTitle(workFileDTO.getTitle());
@@ -30,8 +32,8 @@ public class WorkFileConverter extends EntityConverter<WorkFile, WorkFileDTO> {
 	}
 
 	@Override
-	public Iterable<WorkFileDTO> toDTO(Iterable<WorkFile> entities) {
-		Iterable<WorkFileDTO> workFileDTOs = new ArrayList<>();
+	public List<WorkFileDTO> toDTO(List<WorkFile> entities) {
+		List<WorkFileDTO> workFileDTOs = new ArrayList<>();
 		for (WorkFile workFile : entities) {
 			WorkFileDTO workFileDTO = new WorkFileDTO();
 			workFileDTO.setTitle(workFile.getTitle());

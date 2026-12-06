@@ -1,5 +1,8 @@
 package com.tinbrains.backend.repositories;
 
+import java.util.List;
+
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import com.tinbrains.backend.models.Publication;
@@ -18,8 +21,8 @@ public class PublicationRepository extends EntityRepository<Publication> {
 	}
 
 	@Override
-	public Iterable<Publication> getAll() {
-		return phm.values();
+	public List<Publication> getAll() {
+		return new ArrayList<>(phm.values());
 	}
 
 	@Override

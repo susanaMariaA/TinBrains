@@ -14,13 +14,15 @@ public class WorkReferenceDTO extends EntityDTO {
 	}
 
 	public WorkReferenceDTO(String originalCitation, String doi, String externalId, String source,
-			Integer referenceOrder) {
+			Integer referenceOrder, Long citingWorkId, Long citedWorkId) {
 		super();
 		this.originalCitation = originalCitation;
 		this.doi = doi;
 		this.externalId = externalId;
 		this.source = source;
 		this.referenceOrder = referenceOrder;
+		this.citingWorkId=citingWorkId;
+		this.citedWorkId=citedWorkId;
 	}
 
 	public String getOriginalCitation() {

@@ -20,19 +20,15 @@ public class WorkDTO extends EntityDTO {
 	/*RELAÇÕES*/
 private WorkType workType;/* Type of resource */
 	
-	private AuthorDTO author;
 	private List<AuthorDTO> authors;
 	
 	private PublicationDTO publication; /*
 										 * journal, conference, publisher or other publication context, where applicable
 										 */
-	private WorkReferenceDTO workReference; /* relationships with other cited works */
 	private List<WorkReferenceDTO> references;
 	
-	private WorkFileDTO workFile; /* associated PDFs and other files */
 	private List<WorkFileDTO> files;
 	
-	private SubjectDTO subject; /* academic disciplines or subject areas */
 	private List<SubjectDTO> subjects;
 
 	/*opcionais*/
@@ -45,7 +41,7 @@ private WorkType workType;/* Type of resource */
 	
 	public WorkDTO(String title, String _abstract, String description, LocalDateTime publicationDate, String language,
 			String source, String externalId, String sourceUrl, LocalDateTime createdAt, LocalDateTime updatedAt,
-			WorkType workType, List <AuthorDTO> authors, PublicationDTO publication, List<WorkReferenceDTO> references, List<WorkFileDTO> files,
+			WorkType workType, List<AuthorDTO> authors, PublicationDTO publication, List<WorkReferenceDTO> references, List<WorkFileDTO> files,
 			List<SubjectDTO> subjects, String doi, String isbn) {
 		super();
 		this.title = title;
@@ -156,14 +152,6 @@ private WorkType workType;/* Type of resource */
 		this.workType = workType;
 	}
 
-	public AuthorDTO getAuthor() {
-		return author;
-	}
-
-	public void setAuthor(AuthorDTO author) {
-		this.author = author;
-	}
-
 	public List<AuthorDTO> getAuthors() {
 		return authors;
 	}
@@ -180,14 +168,6 @@ private WorkType workType;/* Type of resource */
 		this.publication = publication;
 	}
 
-	public WorkReferenceDTO getWorkReference() {
-		return workReference;
-	}
-
-	public void setWorkReference(WorkReferenceDTO workReference) {
-		this.workReference = workReference;
-	}
-
 	public List<WorkReferenceDTO> getReferences() {
 		return references;
 	}
@@ -196,28 +176,12 @@ private WorkType workType;/* Type of resource */
 		this.references = references;
 	}
 
-	public WorkFileDTO getWorkFile() {
-		return workFile;
-	}
-
-	public void setWorkFile(WorkFileDTO workFile) {
-		this.workFile = workFile;
-	}
-
 	public List<WorkFileDTO> getFiles() {
 		return files;
 	}
 
 	public void setFiles(List<WorkFileDTO> files) {
 		this.files = files;
-	}
-
-	public SubjectDTO getSubject() {
-		return subject;
-	}
-
-	public void setSubject(SubjectDTO subject) {
-		this.subject = subject;
 	}
 
 	public List<SubjectDTO> getSubjects() {

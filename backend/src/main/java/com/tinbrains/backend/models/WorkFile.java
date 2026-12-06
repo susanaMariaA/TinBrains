@@ -1,10 +1,9 @@
 package com.tinbrains.backend.models;
 
-
 public class WorkFile extends _Entity {
 	private String title;
 	private String fileUrl;
-	private String fileFormat; /*to define*/
+	private String fileFormat; /* to define */
 	private String mimeType; /*
 								 * A media type (formerly known as a Multipurpose Internet Mail Extensions or
 								 * MIME type) indicates the nature and format of a document, file, or assortment
@@ -17,14 +16,13 @@ public class WorkFile extends _Entity {
 	private String externalId;
 	private String source;
 	private String externalUrl;
-	
+
 	public WorkFile() {
 		super();
 	}
-	
+
 	public WorkFile(String title, String fileUrl, String fileFormat, String mimeType, Long fileSize,
-			String version, String license, Boolean isOpenAccess, String externalId, String source,
-			String externalUrl) {
+			String version, String license, Boolean isOpenAccess, String externalId, String source, String externalUrl) {
 		super();
 		this.title = title;
 		this.fileUrl = fileUrl;

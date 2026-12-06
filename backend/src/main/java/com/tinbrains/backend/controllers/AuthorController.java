@@ -1,5 +1,7 @@
 package com.tinbrains.backend.controllers;
 
+import java.util.List;
+
 import com.tinbrains.backend.models.Author;
 import com.tinbrains.backend.models.DTOs.AuthorDTO;
 import com.tinbrains.backend.models.converters.AuthorConverter;
@@ -20,8 +22,8 @@ public class AuthorController extends EntityController<AuthorService, AuthorRepo
 	}
 
 	@Override
-	public Iterable<AuthorDTO> getAll() {
-		Iterable<Author> authors = as.getAll();
+	public List<AuthorDTO> getAll() {
+		List<Author> authors = as.getAll();
 		return converter.toDTO(authors);
 	}
 

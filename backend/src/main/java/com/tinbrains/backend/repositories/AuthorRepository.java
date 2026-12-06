@@ -1,5 +1,8 @@
 package com.tinbrains.backend.repositories;
 
+import java.util.List;
+
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import com.tinbrains.backend.models.Author;
@@ -18,8 +21,8 @@ public class AuthorRepository extends EntityRepository<Author> {
 	}
 
 	@Override
-	public Iterable<Author> getAll() {
-		return ahm.values();
+	public List<Author> getAll() {
+		return new ArrayList<>(ahm.values());
 	}
 
 	@Override

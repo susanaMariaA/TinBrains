@@ -1,5 +1,7 @@
 package com.tinbrains.backend.controllers;
 
+import java.util.List;
+
 import com.tinbrains.backend.models._Subject;
 import com.tinbrains.backend.models.DTOs.SubjectDTO;
 import com.tinbrains.backend.models.converters.SubjectConverter;
@@ -21,8 +23,8 @@ public class SubjectController
 	}
 
 	@Override
-	public Iterable<SubjectDTO> getAll() {
-		Iterable<_Subject> subjects = ss.getAll();
+	public List<SubjectDTO> getAll() {
+		List<_Subject> subjects = ss.getAll();
 		return converter.toDTO(subjects);
 	}
 

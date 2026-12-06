@@ -1,5 +1,7 @@
 package com.tinbrains.backend.services;
 
+import java.util.List;
+
 import com.tinbrains.backend.models.Publication;
 import com.tinbrains.backend.repositories.PublicationRepository;
 
@@ -17,7 +19,7 @@ public class PublicationService extends EntityService<PublicationRepository, Pub
 	}
 
 	@Override
-	public Iterable<Publication> getAll() {
+	public List<Publication> getAll() {
 		return repository.getAll();
 	}
 

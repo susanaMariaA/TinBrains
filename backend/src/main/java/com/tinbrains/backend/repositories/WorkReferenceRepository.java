@@ -1,5 +1,8 @@
 package com.tinbrains.backend.repositories;
 
+import java.util.List;
+
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import com.tinbrains.backend.models.WorkReference;
@@ -18,8 +21,8 @@ public class WorkReferenceRepository extends EntityRepository<WorkReference> {
 	}
 
 	@Override
-	public Iterable<WorkReference> getAll() {
-		return workRefs.values();
+	public List<WorkReference> getAll() {
+		return new ArrayList<>(workRefs.values());
 	}
 
 	@Override

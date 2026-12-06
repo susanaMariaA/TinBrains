@@ -1,5 +1,7 @@
 package com.tinbrains.backend.models.converters;
 
+import java.util.List;
+
 import com.tinbrains.backend.models._Entity;
 import com.tinbrains.backend.models.DTOs.EntityDTO;
 
@@ -12,7 +14,7 @@ protected EntityConverter() {
 	
 	public abstract D toDTO(E entity);
 	
-	public abstract Iterable<E> toEntity(Iterable<D> dtos);
+	public abstract List<E> toEntity(List<D> dtos);
 	
-	public abstract Iterable<D> toDTO(Iterable<E> entities);
+	public abstract List<D> toDTO(List<E> entities);
 }

@@ -1,5 +1,7 @@
 package com.tinbrains.backend.controllers;
 
+import java.util.List;
+
 import com.tinbrains.backend.models.WorkReference;
 import com.tinbrains.backend.models.DTOs.WorkReferenceDTO;
 import com.tinbrains.backend.models.converters.WorkReferenceConverter;
@@ -18,8 +20,8 @@ public class WorkReferenceController extends
 		return entity;
 	}
 	@Override
-	public Iterable<WorkReferenceDTO> getAll() {
-		Iterable<WorkReference> workRefs = wrs.getAll();
+	public List<WorkReferenceDTO> getAll() {
+		List<WorkReference> workRefs = wrs.getAll();
 		return converter.toDTO(workRefs);
 	}
 	@Override

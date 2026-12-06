@@ -1,5 +1,7 @@
 package com.tinbrains.backend.controllers;
 
+import java.util.List;
+
 import com.tinbrains.backend.models.Work;
 import com.tinbrains.backend.models.DTOs.WorkDTO;
 import com.tinbrains.backend.models.converters.WorkConverter;
@@ -20,8 +22,8 @@ public class WorkController extends EntityController<WorkService, WorkRepository
 	}
 
 	@Override
-	public Iterable<WorkDTO> getAll() {
-		Iterable<Work> works = ws.getAll();
+	public List<WorkDTO> getAll() {
+		List<Work> works = ws.getAll();
 		return converter.toDTO(works);
 	}
 

@@ -1,5 +1,7 @@
 package com.tinbrains.backend.models.converters;
 
+import java.util.List;
+
 import java.util.ArrayList;
 
 import com.tinbrains.backend.models.Publication;
@@ -8,39 +10,19 @@ import com.tinbrains.backend.models.DTOs.PublicationDTO;
 public class PublicationConverter extends EntityConverter<Publication, PublicationDTO> {
 
 	@Override
-	public Iterable<Publication> toEntity(Iterable<PublicationDTO> dtos) {
-		Iterable<Publication> publications = new ArrayList<>();
+	public List<Publication> toEntity(List<PublicationDTO> dtos) {
+		List<Publication> publications = new ArrayList<>();
 		for (PublicationDTO dto : dtos) {
-			publications.iterator().next().setTitle(dto.getTitle());
-			publications.iterator().next().setType(dto.getType());
-			publications.iterator().next().setIssn(dto.getIssn());
-			publications.iterator().next().setIssnl(dto.getIssnl());
-			publications.iterator().next().setPublisher(dto.getPublisher());
-			publications.iterator().next().setDescription(dto.getDescription());
-			publications.iterator().next().setHomepageUrl(dto.getHomepageUrl());
-			publications.iterator().next().setOpenAccess(dto.isOpenAccess());
-			publications.iterator().next().setExternalId(dto.getExternalId());
-			publications.iterator().next().setSource(dto.getSource());
-			publications.iterator().next().setExternalUrl(dto.getExternalUrl());
+			publications.add(toEntity(dto));
 		}
 		return publications;
 	}
 
 	@Override
-	public Iterable<PublicationDTO> toDTO(Iterable<Publication> entities) {
-		Iterable<PublicationDTO> dtos = new ArrayList<>();
+	public List<PublicationDTO> toDTO(List<Publication> entities) {
+		List<PublicationDTO> dtos = new ArrayList<>();
 		for (Publication entity : entities) {
-			dtos.iterator().next().setTitle(entity.getTitle());
-			dtos.iterator().next().setType(entity.getType());
-			dtos.iterator().next().setIssn(entity.getIssn());
-			dtos.iterator().next().setIssnl(entity.getIssnl());
-			dtos.iterator().next().setPublisher(entity.getPublisher());
-			dtos.iterator().next().setDescription(entity.getDescription());
-			dtos.iterator().next().setHomepageUrl(entity.getHomepageUrl());
-			dtos.iterator().next().setOpenAccess(entity.isOpenAccess());
-			dtos.iterator().next().setExternalId(entity.getExternalId());
-			dtos.iterator().next().setSource(entity.getSource());
-			dtos.iterator().next().setExternalUrl(entity.getExternalUrl());
+			dtos.add(toDTO(entity));
 		}
 		return dtos;
 	}

@@ -1,5 +1,7 @@
 package com.tinbrains.backend.controllers;
 
+import java.util.List;
+
 import com.tinbrains.backend.models.WorkFile;
 import com.tinbrains.backend.models.DTOs.WorkFileDTO;
 import com.tinbrains.backend.models.converters.WorkFileConverter;
@@ -21,8 +23,8 @@ public class WorkFileController
 	}
 
 	@Override
-	public Iterable<WorkFileDTO> getAll() {
-		Iterable<WorkFile> workFiles = wfs.getAll();
+	public List<WorkFileDTO> getAll() {
+		List<WorkFile> workFiles = wfs.getAll();
 		return converter.toDTO(workFiles);
 	}
 

@@ -1,5 +1,7 @@
 package com.tinbrains.backend.services;
 
+import java.util.List;
+
 import com.tinbrains.backend.models.Author;
 import com.tinbrains.backend.repositories.AuthorRepository;
 
@@ -17,7 +19,7 @@ public class AuthorService extends EntityService<AuthorRepository, Author> {
 	}
 
 	@Override
-	public Iterable<Author> getAll() {
+	public List<Author> getAll() {
 		return ar.getAll();
 	}
 

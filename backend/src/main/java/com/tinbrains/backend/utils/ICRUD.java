@@ -1,5 +1,7 @@
 package com.tinbrains.backend.utils;
 
+import java.util.List;
+
 import com.tinbrains.backend.models._Entity;
 
 public interface ICRUD<E extends _Entity> {
@@ -8,7 +10,7 @@ public interface ICRUD<E extends _Entity> {
 
 	E read(Long id);
 
-	Iterable<E> getAll();
+	List<E> getAll();
 
 	E update(E e);
 

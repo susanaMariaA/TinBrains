@@ -8,10 +8,10 @@ public class Author extends _Entity {
 	private String name;
 	private List<String> altNames;
 	private AuthorType type;
-	private String orcid;/* ORCID identifier - Open Researcher and Contributor ID */
-	private String externalId;/* External identifier - e.g. Scopus Author ID, ResearcherID, etc. */
-	private String source;/* Source of the author information - e.g. Scopus, Web of Science, etc. */
-	private String externalUrl;/* External URL - e.g. personal website, institutional profile, etc. */
+	private String orcid; /* ORCID identifier - Open Researcher and Contributor ID */
+	private String externalId; /* External identifier - e.g. Scopus Author ID, ResearcherID, etc. */
+	private String source; /* Source of the author information - e.g. Scopus, Web of Science, etc. */
+	private String externalUrl; /* External URL - e.g. personal website, institutional profile, etc. */
 
 	public Author() {
 		super();
@@ -20,13 +20,13 @@ public class Author extends _Entity {
 	public Author(String name, List<String> altNames, AuthorType type, String orcid, String externalId, String source,
 			String externalUrl) {
 		super();
-		this.name=name;
-		this.altNames=altNames;
-		this.type=type;
-		this.orcid=orcid;
-		this.externalId=externalId;
-		this.source=source;
-		this.externalUrl=externalUrl;
+		this.name = name;
+		this.altNames = altNames;
+		this.type = type;
+		this.orcid = orcid;
+		this.externalId = externalId;
+		this.source = source;
+		this.externalUrl = externalUrl;
 	}
 
 	public String getName() {

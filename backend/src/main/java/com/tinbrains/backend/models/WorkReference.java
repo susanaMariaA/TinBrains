@@ -2,10 +2,10 @@ package com.tinbrains.backend.models;
 
 public class WorkReference extends _Entity {
 	private String originalCitation;
-	private String doi; /*Digital Object Identifier*/
+	private String doi; /* Digital Object Identifier */
 	private String externalId;
 	private String source;
-	private Integer referenceOrder; /*Position in the original reference list*/
+	private Integer referenceOrder; /* Position in the original reference list */
 	private Long citingWorkId;
 	private Long citedWorkId;
 
@@ -21,8 +21,8 @@ public class WorkReference extends _Entity {
 		this.externalId = externalId;
 		this.source = source;
 		this.referenceOrder = referenceOrder;
-		this.citingWorkId=citingWorkId;
-		this.citedWorkId=citedWorkId;
+		this.citingWorkId = citingWorkId;
+		this.citedWorkId = citedWorkId;
 	}
 
 	public String getOriginalCitation() {

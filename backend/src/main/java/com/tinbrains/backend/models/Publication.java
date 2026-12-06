@@ -7,12 +7,12 @@ import com.tinbrains.backend.models.enums.PublicationType;
 public class Publication extends _Entity {
 	private String title;
 	private PublicationType type;
-	private List<String> issn;/*ISSN identifiers - International Standard Serial Number*/
-	private String issnl; /*ISSNL identifier - International Standard Serial Number for the electronic version of a serial publication*/
+	private List<String> issn; /* ISSN identifiers - International Standard Serial Number */
+	private String issnl; /* ISSNL identifier - International Standard Serial Number for the electronic version of a serial publication */
 	private String publisher;
 	private String description;
-	private String homepageUrl; /*URL of the publication's homepage*/
-	private Boolean isOpenAccess; /*Indicates whether the publication is open access or not. Open access publications are freely available to the public without subscription or payment.*/
+	private String homepageUrl; /* URL of the publication's homepage */
+	private Boolean isOpenAccess; /* Indicates whether the publication is open access or not. Open access publications are freely available to the public without subscription or payment. */
 	private String externalId;
 	private String source;
 	private String externalUrl;

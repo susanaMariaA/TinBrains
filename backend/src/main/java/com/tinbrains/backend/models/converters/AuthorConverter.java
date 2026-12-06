@@ -1,5 +1,7 @@
 package com.tinbrains.backend.models.converters;
 
+import java.util.List;
+
 import java.util.ArrayList;
 
 import com.tinbrains.backend.models.Author;
@@ -8,8 +10,8 @@ import com.tinbrains.backend.models.DTOs.AuthorDTO;
 public class AuthorConverter extends EntityConverter<Author, AuthorDTO> {
 
 	@Override
-	public Iterable<Author> toEntity(Iterable<AuthorDTO> dtos) {
-		Iterable<Author> authors = new ArrayList<>();
+	public List<Author> toEntity(List<AuthorDTO> dtos) {
+		List<Author> authors = new ArrayList<>();
 		for (AuthorDTO dto : dtos) {
 			Author author = toEntity(dto);
 			((ArrayList<Author>) authors).add(author);
@@ -18,8 +20,8 @@ public class AuthorConverter extends EntityConverter<Author, AuthorDTO> {
 	}
 
 	@Override
-	public Iterable<AuthorDTO> toDTO(Iterable<Author> entities) {
-		Iterable<AuthorDTO> dtos = new ArrayList<>();
+	public List<AuthorDTO> toDTO(List<Author> entities) {
+		List<AuthorDTO> dtos = new ArrayList<>();
 		for (Author entity : entities) {
 			AuthorDTO dto = toDTO(entity);
 			((ArrayList<AuthorDTO>) dtos).add(dto);

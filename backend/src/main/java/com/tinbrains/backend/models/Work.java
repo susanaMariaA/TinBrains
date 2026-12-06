@@ -17,25 +17,22 @@ public class Work extends _Entity {
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
 
-	/* RELAÇÕES */
-	private WorkType workType;/* Type of resource */
-	
-	private Author author;
+	/* Relationships */
+	private WorkType workType; /* Type of resource */
+
 	private List<Author> authors;
-	
+
 	private Publication publication; /*
-										 * journal, conference, publisher or other publication context, where applicable
+										 * Journal, conference, publisher, or other publication context, where
+										 * applicable
 										 */
-	private WorkReference workReference; /* relationships with other cited works */
 	private List<WorkReference> references;
-	
-	private WorkFile workFile; /* associated PDFs and other files */
+
 	private List<WorkFile> files;
-	
-	private _Subject subject; /* academic disciplines or subject areas */
+
 	private List<_Subject> subjects;
 
-	/* opcionais */
+	/* Optional fields */
 	private String doi;
 	private String isbn;
 
@@ -45,9 +42,11 @@ public class Work extends _Entity {
 
 	public Work(String title, String _abstract, String description, LocalDateTime publicationDate, String language,
 			String source, String externalId, String sourceUrl, LocalDateTime createdAt, LocalDateTime updatedAt,
-			WorkType workType, List<Author> authors, Publication publication, List<WorkReference> references, List<WorkFile> files,
-			List<_Subject> subjects, String doi, String isbn) {
+			WorkType workType, List<Author> authors, Publication publication, List<WorkReference> references,
+			List<WorkFile> files, List<_Subject> subjects, String doi, String isbn) {
+
 		super();
+
 		this.title = title;
 		this._abstract = _abstract;
 		this.description = description;
@@ -64,12 +63,13 @@ public class Work extends _Entity {
 		this.references = references;
 		this.files = files;
 		this.subjects = subjects;
+
 		this.doi = doi;
 		this.isbn = isbn;
 	}
 
-	/* GETTERS E SETTERS */
-	
+	/* Getters and setters */
+
 	public String getTitle() {
 		return title;
 	}
@@ -78,11 +78,11 @@ public class Work extends _Entity {
 		this.title = title;
 	}
 
-	public String get_abstract() {
+	public String get_Abstract() {
 		return _abstract;
 	}
 
-	public void set_abstract(String _abstract) {
+	public void set_Abstract(String _abstract) {
 		this._abstract = _abstract;
 	}
 
@@ -158,14 +158,6 @@ public class Work extends _Entity {
 		this.workType = workType;
 	}
 
-	public Author getAuthor() {
-		return author;
-	}
-
-	public void setAuthor(Author author) {
-		this.author = author;
-	}
-
 	public List<Author> getAuthors() {
 		return authors;
 	}
@@ -182,14 +174,6 @@ public class Work extends _Entity {
 		this.publication = publication;
 	}
 
-	public WorkReference getWorkReference() {
-		return workReference;
-	}
-
-	public void setWorkReference(WorkReference workReference) {
-		this.workReference = workReference;
-	}
-
 	public List<WorkReference> getReferences() {
 		return references;
 	}
@@ -198,28 +182,12 @@ public class Work extends _Entity {
 		this.references = references;
 	}
 
-	public WorkFile getWorkFile() {
-		return workFile;
-	}
-
-	public void setWorkFile(WorkFile workFile) {
-		this.workFile = workFile;
-	}
-
 	public List<WorkFile> getFiles() {
 		return files;
 	}
 
 	public void setFiles(List<WorkFile> files) {
 		this.files = files;
-	}
-
-	public _Subject getSubject() {
-		return subject;
-	}
-
-	public void setSubject(_Subject subject) {
-		this.subject = subject;
 	}
 
 	public List<_Subject> getSubjects() {

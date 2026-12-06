@@ -1,5 +1,8 @@
 package com.tinbrains.backend.repositories;
 
+import java.util.List;
+
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import com.tinbrains.backend.models._Subject;
@@ -18,8 +21,8 @@ public class SubjectRepository extends EntityRepository<_Subject>{
 	}
 
 	@Override
-	public Iterable<_Subject> getAll() {
-		return subjects.values();
+	public List<_Subject> getAll() {
+		return new ArrayList<>(subjects.values());
 	}
 
 	@Override

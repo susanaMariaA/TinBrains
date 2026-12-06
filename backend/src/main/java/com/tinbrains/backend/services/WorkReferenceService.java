@@ -1,5 +1,7 @@
 package com.tinbrains.backend.services;
 
+import java.util.List;
+
 import com.tinbrains.backend.models.WorkReference;
 import com.tinbrains.backend.repositories.WorkReferenceRepository;
 
@@ -17,7 +19,7 @@ public class WorkReferenceService extends EntityService<WorkReferenceRepository,
 	}
 
 	@Override
-	public Iterable<WorkReference> getAll() {
+	public List<WorkReference> getAll() {
 		return repository.getAll();
 	}
 

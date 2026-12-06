@@ -1,5 +1,7 @@
 package com.tinbrains.backend.services;
 
+import java.util.List;
+
 import com.tinbrains.backend.models.WorkFile;
 import com.tinbrains.backend.repositories.WorkFileRepository;
 
@@ -17,7 +19,7 @@ public class WorkFileService extends EntityService<WorkFileRepository, WorkFile>
 	}
 
 	@Override
-	public Iterable<WorkFile> getAll() {
+	public List<WorkFile> getAll() {
 		return repository.getAll();
 	}
 

@@ -1,5 +1,7 @@
 package com.tinbrains.backend.models.converters;
 
+import java.util.List;
+
 import java.util.ArrayList;
 
 import com.tinbrains.backend.models.Work;
@@ -18,15 +20,23 @@ public class WorkConverter extends EntityConverter<Work, WorkDTO> {
 		Work work = new Work();
 		work.setId(dto.getId());
 		work.setTitle(dto.getTitle());
+		work.set_Abstract(dto.get_abstract());
 		work.setDescription(dto.getDescription());
+		work.setPublicationDate(dto.getPublicationDate());
+		work.setLanguage(dto.getLanguage());
 		work.setExternalId(dto.getExternalId());
 		work.setSource(dto.getSource());
 		work.setSourceUrl(dto.getSourceUrl());
-		work.setAuthor(ac.toEntity(dto.getAuthor()));
+		work.setCreatedAt(dto.getCreatedAt());
+		work.setUpdatedAt(dto.getUpdatedAt());
+		work.setWorkType(dto.getWorkType());
+		work.setAuthors(ac.toEntity(dto.getAuthors()));
 		work.setPublication(pc.toEntity(dto.getPublication()));
-		work.setWorkReference(wc.toEntity(dto.getWorkReference()));
-		work.setWorkFile(wfc.toEntity(dto.getWorkFile()));
-		work.setSubject(sc.toEntity(dto.getSubject()));
+		work.setReferences(wc.toEntity(dto.getReferences()));
+		work.setFiles(wfc.toEntity(dto.getFiles()));
+		work.setSubjects(sc.toEntity(dto.getSubjects()));
+		work.setDoi(dto.getDoi());
+		work.setIsbn(dto.getIsbn());
 
 		return work;
 	}
@@ -36,22 +46,30 @@ public class WorkConverter extends EntityConverter<Work, WorkDTO> {
 		WorkDTO dto = new WorkDTO();
 		dto.setId(entity.getId());
 		dto.setTitle(entity.getTitle());
+		dto.set_abstract(entity.get_Abstract());
 		dto.setDescription(entity.getDescription());
+		dto.setPublicationDate(entity.getPublicationDate());
+		dto.setLanguage(entity.getLanguage());
 		dto.setExternalId(entity.getExternalId());
 		dto.setSource(entity.getSource());
 		dto.setSourceUrl(entity.getSourceUrl());
-		dto.setAuthor(ac.toDTO(entity.getAuthor()));
+		dto.setCreatedAt(entity.getCreatedAt());
+		dto.setUpdatedAt(entity.getUpdatedAt());
+		dto.setWorkType(entity.getWorkType());
+		dto.setAuthors(ac.toDTO(entity.getAuthors()));
 		dto.setPublication(pc.toDTO(entity.getPublication()));
-		dto.setWorkReference(wc.toDTO(entity.getWorkReference()));
-		dto.setWorkFile(wfc.toDTO(entity.getWorkFile()));
-		dto.setSubject(sc.toDTO(entity.getSubject()));
+		dto.setReferences(wc.toDTO(entity.getReferences()));
+		dto.setFiles(wfc.toDTO(entity.getFiles()));
+		dto.setSubjects(sc.toDTO(entity.getSubjects()));
+		dto.setDoi(entity.getDoi());
+		dto.setIsbn(entity.getIsbn());
 		
 		return dto;
 	}
 
 	@Override
-	public Iterable<Work> toEntity(Iterable<WorkDTO> dtos) {
-		Iterable<Work> works = new ArrayList<>();
+	public List<Work> toEntity(List<WorkDTO> dtos) {
+		List<Work> works = new ArrayList<>();
 		for (WorkDTO dto : dtos) {
 			Work work = toEntity(dto);
 			((ArrayList<Work>) works).add(work);
@@ -60,8 +78,8 @@ public class WorkConverter extends EntityConverter<Work, WorkDTO> {
 	}
 
 	@Override
-	public Iterable<WorkDTO> toDTO(Iterable<Work> entities) {
-		Iterable<WorkDTO> dtos = new ArrayList<>();
+	public List<WorkDTO> toDTO(List<Work> entities) {
+		List<WorkDTO> dtos = new ArrayList<>();
 		for (Work entity : entities) {
 			WorkDTO dto = toDTO(entity);
 			((ArrayList<WorkDTO>) dtos).add(dto);

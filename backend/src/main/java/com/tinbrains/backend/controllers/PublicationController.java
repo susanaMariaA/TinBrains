@@ -1,5 +1,7 @@
 package com.tinbrains.backend.controllers;
 
+import java.util.List;
+
 import com.tinbrains.backend.models.Publication;
 import com.tinbrains.backend.models.DTOs.PublicationDTO;
 import com.tinbrains.backend.models.converters.PublicationConverter;
@@ -22,8 +24,8 @@ public class PublicationController extends
 	}
 
 	@Override
-	public Iterable<PublicationDTO> getAll() {
-		Iterable<Publication> publications = ps.getAll();
+	public List<PublicationDTO> getAll() {
+		List<Publication> publications = ps.getAll();
 		return converter.toDTO(publications);
 	}
 
