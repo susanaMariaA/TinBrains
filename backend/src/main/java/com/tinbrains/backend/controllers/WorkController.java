@@ -41,5 +41,4 @@ public class WorkController extends EntityController<WorkService, WorkRepository
 	public void delete(long id) {
 		ws.delete(id);
 	}
-
 }
