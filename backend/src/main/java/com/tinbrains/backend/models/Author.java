@@ -20,6 +20,13 @@ public class Author extends _Entity {
 	public Author(String name, List<String> altNames, AuthorType type, String orcid, String externalId, String source,
 			String externalUrl) {
 		super();
+		this.name=name;
+		this.altNames=altNames;
+		this.type=type;
+		this.orcid=orcid;
+		this.externalId=externalId;
+		this.source=source;
+		this.externalUrl=externalUrl;
 	}
 
 	public String getName() {

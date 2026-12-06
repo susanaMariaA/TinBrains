@@ -21,6 +21,8 @@ public class WorkReference extends _Entity {
 		this.externalId = externalId;
 		this.source = source;
 		this.referenceOrder = referenceOrder;
+		this.citingWorkId=citingWorkId;
+		this.citedWorkId=citedWorkId;
 	}
 
 	public String getOriginalCitation() {
