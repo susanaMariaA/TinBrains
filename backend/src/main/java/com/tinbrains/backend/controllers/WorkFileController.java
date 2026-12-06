@@ -1,5 +1,45 @@
 package com.tinbrains.backend.controllers;
 
-public class WorkFileController {
+import com.tinbrains.backend.models.WorkFile;
+import com.tinbrains.backend.models.DTOs.WorkFileDTO;
+import com.tinbrains.backend.models.converters.WorkFileConverter;
+import com.tinbrains.backend.repositories.WorkFileRepository;
+import com.tinbrains.backend.services.WorkFileService;
 
+public class WorkFileController
+		extends EntityController<WorkFileService, WorkFileRepository, WorkFileConverter, WorkFile, WorkFileDTO> {
+	WorkFileService wfs = new WorkFileService();
+	
+	public WorkFileController(WorkFileService service, WorkFileConverter converter) {
+		super(service, converter);
+	}
+
+	@Override
+	public WorkFileDTO create(WorkFileDTO entity) {
+		wfs.create(converter.toEntity(entity));
+		return entity;
+	}
+
+	@Override
+	public Iterable<WorkFileDTO> getAll() {
+		Iterable<WorkFile> workFiles = wfs.getAll();
+		return converter.toDTO(workFiles);
+	}
+
+	@Override
+	public WorkFileDTO read(long id) {
+		WorkFile workFile = wfs.read(id);
+		return converter.toDTO(workFile);
+	}
+
+	@Override
+	public WorkFileDTO update(WorkFileDTO entity) {
+		wfs.update(converter.toEntity(entity));
+		return entity;
+	}
+
+	@Override
+	public void delete(long id) {
+		wfs.delete(id);
+	}
 }

@@ -1,5 +1,39 @@
 package com.tinbrains.backend.controllers;
 
-public class WorkReferenceController {
+import com.tinbrains.backend.models.WorkReference;
+import com.tinbrains.backend.models.DTOs.WorkReferenceDTO;
+import com.tinbrains.backend.models.converters.WorkReferenceConverter;
+import com.tinbrains.backend.repositories.WorkReferenceRepository;
+import com.tinbrains.backend.services.WorkReferenceService;
 
+public class WorkReferenceController extends
+		EntityController<WorkReferenceService, WorkReferenceRepository, WorkReferenceConverter, WorkReference, WorkReferenceDTO> {
+	WorkReferenceService wrs = new WorkReferenceService();
+	public WorkReferenceController(WorkReferenceService service, WorkReferenceConverter converter) {
+		super(service, converter);
+	}
+	@Override
+	public WorkReferenceDTO create(WorkReferenceDTO entity) {
+		wrs.create(converter.toEntity(entity));
+		return entity;
+	}
+	@Override
+	public Iterable<WorkReferenceDTO> getAll() {
+		Iterable<WorkReference> workRefs = wrs.getAll();
+		return converter.toDTO(workRefs);
+	}
+	@Override
+	public WorkReferenceDTO read(long id) {
+		WorkReference workRef = wrs.read(id);
+		return converter.toDTO(workRef);
+	}
+	@Override
+	public WorkReferenceDTO update(WorkReferenceDTO entity) {
+		wrs.update(converter.toEntity(entity));
+		return entity;
+	}
+	@Override
+	public void delete(long id) {
+	wrs.delete(id);
+	}	
 }
