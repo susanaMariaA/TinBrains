@@ -1,12 +1,16 @@
 package com.tinbrains.backend.services;
 
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.tinbrains.backend.models.Publication;
 import com.tinbrains.backend.repositories.PublicationRepository;
 
+@Service
 public class PublicationService extends EntityService<PublicationRepository, Publication> {
-	PublicationRepository repository = new PublicationRepository();
+	@Autowired
+	PublicationRepository repository;
 	
 	@Override
 	public Publication create(Publication e) {

@@ -1,12 +1,16 @@
 package com.tinbrains.backend.services;
 
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.tinbrains.backend.models.Work;
 import com.tinbrains.backend.repositories.WorkRepository;
 
+@Service
 public class WorkService extends EntityService<WorkRepository, Work> {
-	WorkRepository wr = new WorkRepository();
+	@Autowired
+	WorkRepository wr;
 
 	@Override
 	public Work create(Work e) {

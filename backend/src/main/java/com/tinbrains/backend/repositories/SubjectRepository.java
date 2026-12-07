@@ -1,12 +1,14 @@
 package com.tinbrains.backend.repositories;
 
 import java.util.List;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
 import com.tinbrains.backend.models._Subject;
 
+@Repository
 public class SubjectRepository extends EntityRepository<_Subject>{
 	HashMap<Long, _Subject> subjects = new HashMap<>();
 

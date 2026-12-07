@@ -1,6 +1,8 @@
 package com.tinbrains.backend.controllers;
 
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.tinbrains.backend.models._Subject;
 import com.tinbrains.backend.models.DTOs.SubjectDTO;
@@ -8,9 +10,11 @@ import com.tinbrains.backend.models.converters.SubjectConverter;
 import com.tinbrains.backend.repositories.SubjectRepository;
 import com.tinbrains.backend.services.SubjectService;
 
+@RestController
 public class SubjectController
 		extends EntityController<SubjectService, SubjectRepository, SubjectConverter, _Subject, SubjectDTO> {
-	SubjectService ss = new SubjectService();
+	@Autowired
+	SubjectService ss;
 
 	public SubjectController(SubjectService service, SubjectConverter converter) {
 		super(service, converter);

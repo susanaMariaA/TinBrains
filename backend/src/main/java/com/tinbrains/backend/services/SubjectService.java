@@ -1,12 +1,16 @@
 package com.tinbrains.backend.services;
 
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.tinbrains.backend.models._Subject;
 import com.tinbrains.backend.repositories.SubjectRepository;
 
+@Service
 public class SubjectService extends EntityService<SubjectRepository, _Subject>{
-	SubjectRepository repository = new SubjectRepository();
+	@Autowired
+	SubjectRepository repository;
 
 	@Override
 	public _Subject create(_Subject e) {

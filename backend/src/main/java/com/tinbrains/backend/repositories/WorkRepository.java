@@ -4,9 +4,11 @@ import java.util.List;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.springframework.stereotype.Repository;
 
 import com.tinbrains.backend.models.Work;
 
+@Repository
 public class WorkRepository extends EntityRepository<Work> {
 	HashMap<Long, Work> whm = new HashMap<Long, Work>();
 

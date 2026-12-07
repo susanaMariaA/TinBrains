@@ -1,5 +1,7 @@
 package com.tinbrains.backend.models.converters;
 
+import org.springframework.stereotype.Component;
+
 import java.util.List;
 
 import java.util.ArrayList;
@@ -7,6 +9,7 @@ import java.util.ArrayList;
 import com.tinbrains.backend.models.Publication;
 import com.tinbrains.backend.models.DTOs.PublicationDTO;
 
+@Component
 public class PublicationConverter extends EntityConverter<Publication, PublicationDTO> {
 
 	@Override

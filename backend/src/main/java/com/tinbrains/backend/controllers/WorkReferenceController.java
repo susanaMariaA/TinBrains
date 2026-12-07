@@ -1,6 +1,8 @@
 package com.tinbrains.backend.controllers;
 
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.tinbrains.backend.models.WorkReference;
 import com.tinbrains.backend.models.DTOs.WorkReferenceDTO;
@@ -8,9 +10,11 @@ import com.tinbrains.backend.models.converters.WorkReferenceConverter;
 import com.tinbrains.backend.repositories.WorkReferenceRepository;
 import com.tinbrains.backend.services.WorkReferenceService;
 
+@RestController
 public class WorkReferenceController extends
 		EntityController<WorkReferenceService, WorkReferenceRepository, WorkReferenceConverter, WorkReference, WorkReferenceDTO> {
-	WorkReferenceService wrs = new WorkReferenceService();
+	@Autowired
+	WorkReferenceService wrs;
 	public WorkReferenceController(WorkReferenceService service, WorkReferenceConverter converter) {
 		super(service, converter);
 	}

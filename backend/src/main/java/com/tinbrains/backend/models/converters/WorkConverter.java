@@ -1,5 +1,7 @@
 package com.tinbrains.backend.models.converters;
 
+import org.springframework.stereotype.Component;
+
 import java.util.List;
 
 import java.util.ArrayList;
@@ -7,6 +9,7 @@ import java.util.ArrayList;
 import com.tinbrains.backend.models.Work;
 import com.tinbrains.backend.models.DTOs.WorkDTO;
 
+@Component
 public class WorkConverter extends EntityConverter<Work, WorkDTO> {
 
 	AuthorConverter ac = new AuthorConverter();

@@ -1,12 +1,14 @@
 package com.tinbrains.backend.repositories;
 
 import java.util.List;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
 import com.tinbrains.backend.models.Author;
 
+@Repository
 public class AuthorRepository extends EntityRepository<Author> {
 	HashMap<Long, Author> ahm = new HashMap<>();
 

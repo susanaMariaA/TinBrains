@@ -1,6 +1,8 @@
 package com.tinbrains.backend.controllers;
 
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.tinbrains.backend.models.Author;
 import com.tinbrains.backend.models.DTOs.AuthorDTO;
@@ -8,8 +10,10 @@ import com.tinbrains.backend.models.converters.AuthorConverter;
 import com.tinbrains.backend.repositories.AuthorRepository;
 import com.tinbrains.backend.services.AuthorService;
 
+@RestController
 public class AuthorController extends EntityController<AuthorService, AuthorRepository, AuthorConverter, Author, AuthorDTO> {
-	AuthorService as = new AuthorService();
+	@Autowired
+	AuthorService as;
 
 	public AuthorController(AuthorService service, AuthorConverter converter) {
 		super(service, converter);
