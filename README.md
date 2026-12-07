@@ -2,6 +2,14 @@
 
 TinBrains is a learning project for organizing and exploring academic and educational works, such as papers, books, and theses. The current repository is an early backend scaffold; there is no frontend yet.
 
+## Main features
+
+- Discover academic papers, theses, books and educational resources.
+- Organize resources into personal collections.
+- Manage reading lists and favorites.
+- Support independent learning.
+- Provide an accessible and responsive user experience.
+
 ## Current direction
 
 The central model is `Work`: a scholarly or educational resource with metadata such as title, abstract, publication date, and language. It can be associated with authors, a publication, subjects, references, and files. DTOs and converters describe API representations, but the model is still plain Java and the collection and `Work` flows are not yet a working application feature.
