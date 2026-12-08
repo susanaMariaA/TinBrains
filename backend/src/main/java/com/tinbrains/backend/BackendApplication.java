@@ -8,7 +8,7 @@ public class BackendApplication {
 
 	public static void main(String[] args) {
 		try {
-			SpringApplication.run(SpringApplication.class, args);
+			SpringApplication.run(BackendApplication.class, args);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
