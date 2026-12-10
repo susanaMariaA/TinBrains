@@ -1,45 +1,58 @@
 package com.tinbrains.backend.controllers;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.tinbrains.backend.models.WorkReference;
 import com.tinbrains.backend.models.DTOs.WorkReferenceDTO;
 import com.tinbrains.backend.models.converters.WorkReferenceConverter;
-import com.tinbrains.backend.repositories.WorkReferenceRepository;
 import com.tinbrains.backend.services.WorkReferenceService;
 
 @RestController
-public class WorkReferenceController extends
-		EntityController<WorkReferenceService, WorkReferenceRepository, WorkReferenceConverter, WorkReference, WorkReferenceDTO> {
-	@Autowired
-	WorkReferenceService wrs;
-	public WorkReferenceController(WorkReferenceService service, WorkReferenceConverter converter) {
-		super(service, converter);
+public class WorkReferenceController{
+
+	private final WorkReferenceService wrs;
+	private final WorkReferenceConverter converter;
+
+	public WorkReferenceController(WorkReferenceService wrs, WorkReferenceConverter converter) {
+		this.wrs = wrs;
+		this.converter = converter;
 	}
-	@Override
-	public WorkReferenceDTO create(WorkReferenceDTO entity) {
-		wrs.create(converter.toEntity(entity));
-		return entity;
+
+	@PostMapping
+	@ResponseStatus(HttpStatus.CREATED)
+	public WorkReferenceDTO create(@RequestBody WorkReferenceDTO dto) {
+		WorkReference saved = wrs.create(converter.toEntity(dto));
+		return converter.toDTO(saved);
 	}
-	@Override
+
+	@GetMapping
 	public List<WorkReferenceDTO> getAll() {
-		List<WorkReference> workRefs = wrs.getAll();
-		return converter.toDTO(workRefs);
+		return wrs.getAll().stream().map(converter::toDTO).toList();
 	}
-	@Override
-	public WorkReferenceDTO read(long id) {
-		WorkReference workRef = wrs.read(id);
-		return converter.toDTO(workRef);
+
+	@GetMapping("/{id}")
+	public WorkReferenceDTO read(@PathVariable long id) {
+		return converter.toDTO(wrs.read(id));
 	}
-	@Override
-	public WorkReferenceDTO update(WorkReferenceDTO entity) {
-		wrs.update(converter.toEntity(entity));
-		return entity;
+
+	@PutMapping("/{id}")
+	public WorkReferenceDTO update(@PathVariable Long id, @RequestBody WorkReferenceDTO dto) {
+		WorkReference updated = wrs.update(converter.toEntity(dto), id);
+		return converter.toDTO(updated);
 	}
-	@Override
-	public void delete(long id) {
-	wrs.delete(id);
-	}	
+
+	@DeleteMapping("/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void delete(@PathVariable long id) {
+		wrs.delete(id);
+	}
 }

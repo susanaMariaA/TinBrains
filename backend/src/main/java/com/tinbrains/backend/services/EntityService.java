@@ -2,8 +2,16 @@ package com.tinbrains.backend.services;
 
 import com.tinbrains.backend.models._Entity;
 import com.tinbrains.backend.repositories.EntityRepository;
-import com.tinbrains.backend.utils.ICRUD;
 
-public abstract class EntityService<R extends EntityRepository<E>, E extends _Entity>implements ICRUD<E> {
+public abstract class EntityService<E extends _Entity> {
+	private final EntityRepository<E> repository;
+	
+	public EntityService(EntityRepository<E> repository){
+		this.repository=repository;
+	}
+
+	public EntityRepository<E> getRepository() {
+		return repository;
+	}
 
 }

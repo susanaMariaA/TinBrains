@@ -1,5 +1,10 @@
 package com.tinbrains.backend.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+@Entity
 public class WorkReference extends _Entity {
 	private String originalCitation;
 	private String doi; /* Digital Object Identifier */
@@ -9,12 +14,16 @@ public class WorkReference extends _Entity {
 	private Long citingWorkId;
 	private Long citedWorkId;
 
+	@ManyToOne
+	@JoinColumn(name = "work_id", nullable = false)
+	private Work work;
+
 	public WorkReference() {
 		super();
 	}
 
-	public WorkReference(String originalCitation, String doi, String externalId, String source,
-			Integer referenceOrder, Long citingWorkId, Long citedWorkId) {
+	public WorkReference(String originalCitation, String doi, String externalId, String source, Integer referenceOrder,
+			Long citingWorkId, Long citedWorkId, Work work) {
 		super();
 		this.originalCitation = originalCitation;
 		this.doi = doi;
@@ -23,6 +32,7 @@ public class WorkReference extends _Entity {
 		this.referenceOrder = referenceOrder;
 		this.citingWorkId = citingWorkId;
 		this.citedWorkId = citedWorkId;
+		this.work=work;
 	}
 
 	public String getOriginalCitation() {

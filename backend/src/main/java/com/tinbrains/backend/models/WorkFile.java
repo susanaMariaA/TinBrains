@@ -1,5 +1,10 @@
 package com.tinbrains.backend.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+@Entity
 public class WorkFile extends _Entity {
 	private String title;
 	private String fileUrl;
@@ -17,12 +22,16 @@ public class WorkFile extends _Entity {
 	private String source;
 	private String externalUrl;
 
+	@ManyToOne
+	@JoinColumn(name = "work_id", nullable = false)
+	private Work work;
+
 	public WorkFile() {
 		super();
 	}
 
-	public WorkFile(String title, String fileUrl, String fileFormat, String mimeType, Long fileSize,
-			String version, String license, Boolean isOpenAccess, String externalId, String source, String externalUrl) {
+	public WorkFile(String title, String fileUrl, String fileFormat, String mimeType, Long fileSize, String version,
+			String license, Boolean isOpenAccess, String externalId, String source, String externalUrl, Work work) {
 		super();
 		this.title = title;
 		this.fileUrl = fileUrl;
@@ -35,6 +44,7 @@ public class WorkFile extends _Entity {
 		this.externalId = externalId;
 		this.source = source;
 		this.externalUrl = externalUrl;
+		this.work=work;
 	}
 
 	public String getTitle() {

@@ -1,40 +1,39 @@
 package com.tinbrains.backend.services;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.stereotype.Service;
 
 import com.tinbrains.backend.models.Publication;
 import com.tinbrains.backend.repositories.PublicationRepository;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @Service
-public class PublicationService extends EntityService<PublicationRepository, Publication> {
-	@Autowired
-	PublicationRepository repository;
-	
-	@Override
-	public Publication create(Publication e) {
-		return repository.create(e);
+public class PublicationService {
+	private final PublicationRepository repository;
+
+	public PublicationService(PublicationRepository repository) {
+		this.repository = repository;
 	}
 
-	@Override
+	public Publication create(Publication publication) {
+		return repository.save(publication);
+	}
+
 	public Publication read(Long id) {
-		return repository.read(id);
+		return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Publication not found: " + id));
 	}
 
-	@Override
 	public List<Publication> getAll() {
-		return repository.getAll();
+		return repository.findAll();
 	}
 
-	@Override
-	public Publication update(Publication e) {
-		return repository.update(e);
+	public Publication update(Publication publication, Long id) {
+		return repository.update(publication, id);
 	}
 
-	@Override
-	public void delete(long id) {
+	public void delete(Long id) {
 		repository.delete(id);
 	}
-
 }

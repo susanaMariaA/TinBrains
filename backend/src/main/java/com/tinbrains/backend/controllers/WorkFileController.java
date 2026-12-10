@@ -1,51 +1,58 @@
 package com.tinbrains.backend.controllers;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.tinbrains.backend.models.WorkFile;
 import com.tinbrains.backend.models.DTOs.WorkFileDTO;
 import com.tinbrains.backend.models.converters.WorkFileConverter;
-import com.tinbrains.backend.repositories.WorkFileRepository;
 import com.tinbrains.backend.services.WorkFileService;
 
 @RestController
-public class WorkFileController
-		extends EntityController<WorkFileService, WorkFileRepository, WorkFileConverter, WorkFile, WorkFileDTO> {
-	@Autowired
-	WorkFileService wfs;
-	
-	public WorkFileController(WorkFileService service, WorkFileConverter converter) {
-		super(service, converter);
+public class WorkFileController{
+
+	private final WorkFileService wfs;
+	private final WorkFileConverter converter;
+
+	public WorkFileController(WorkFileService wfs, WorkFileConverter converter) {
+		this.wfs = wfs;
+		this.converter = converter;
 	}
 
-	@Override
-	public WorkFileDTO create(WorkFileDTO entity) {
-		wfs.create(converter.toEntity(entity));
-		return entity;
+	@PostMapping
+	@ResponseStatus(HttpStatus.CREATED)
+	public WorkFileDTO create(@RequestBody WorkFileDTO dto) {
+		WorkFile saved = wfs.create(converter.toEntity(dto));
+		return converter.toDTO(saved);
 	}
 
-	@Override
+	@GetMapping
 	public List<WorkFileDTO> getAll() {
-		List<WorkFile> workFiles = wfs.getAll();
-		return converter.toDTO(workFiles);
+		return wfs.getAll().stream().map(converter::toDTO).toList();
 	}
 
-	@Override
-	public WorkFileDTO read(long id) {
-		WorkFile workFile = wfs.read(id);
-		return converter.toDTO(workFile);
+	@GetMapping("/{id}")
+	public WorkFileDTO read(@PathVariable long id) {
+		return converter.toDTO(wfs.read(id));
 	}
 
-	@Override
-	public WorkFileDTO update(WorkFileDTO entity) {
-		wfs.update(converter.toEntity(entity));
-		return entity;
+	@PutMapping("/{id}")
+	public WorkFileDTO update(@PathVariable Long id, @RequestBody WorkFileDTO dto) {
+		WorkFile updated = wfs.update(converter.toEntity(dto), id);
+		return converter.toDTO(updated);
 	}
 
-	@Override
-	public void delete(long id) {
+	@DeleteMapping("/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void delete(@PathVariable long id) {
 		wfs.delete(id);
 	}
 }

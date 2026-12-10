@@ -1,39 +1,39 @@
 package com.tinbrains.backend.services;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.stereotype.Service;
 
 import com.tinbrains.backend.models.WorkReference;
 import com.tinbrains.backend.repositories.WorkReferenceRepository;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @Service
-public class WorkReferenceService extends EntityService<WorkReferenceRepository, WorkReference> {
-	@Autowired
-	WorkReferenceRepository repository;
+public class WorkReferenceService{
+	private final WorkReferenceRepository repository;
 
-	@Override
-	public WorkReference create(WorkReference e) {
-		return repository.create(e);
+	public WorkReferenceService(WorkReferenceRepository repository) {
+		this.repository = repository;
 	}
 
-	@Override
+	public WorkReference create(WorkReference workReference) {
+		return repository.save(workReference);
+	}
+
 	public WorkReference read(Long id) {
-		return repository.read(id);
+		return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Reference not found: " + id));
 	}
 
-	@Override
 	public List<WorkReference> getAll() {
-		return repository.getAll();
+		return repository.findAll();
 	}
 
-	@Override
-	public WorkReference update(WorkReference e) {
-		return repository.update(e);
+	public WorkReference update(WorkReference workReference, Long id) {
+		return repository.update(workReference, id);
 	}
 
-	@Override
-	public void delete(long id) {
-	repository.delete(id);
+	public void delete(Long id) {
+		repository.delete(id);
 	}
 }

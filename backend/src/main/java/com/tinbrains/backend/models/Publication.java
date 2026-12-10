@@ -4,8 +4,15 @@ import java.util.List;
 
 import com.tinbrains.backend.models.enums.PublicationType;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+
+@Entity
 public class Publication extends _Entity {
 	private String title;
+	
+	@Enumerated (EnumType.STRING)
 	private PublicationType type;
 	private List<String> issn; /* ISSN identifiers - International Standard Serial Number */
 	private String issnl; /* ISSNL identifier - International Standard Serial Number for the electronic version of a serial publication */
@@ -16,6 +23,7 @@ public class Publication extends _Entity {
 	private String externalId;
 	private String source;
 	private String externalUrl;
+	
 
 	public Publication() {
 		super();

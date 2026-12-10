@@ -1,51 +1,59 @@
 package com.tinbrains.backend.controllers;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.tinbrains.backend.models._Subject;
 import com.tinbrains.backend.models.DTOs.SubjectDTO;
 import com.tinbrains.backend.models.converters.SubjectConverter;
-import com.tinbrains.backend.repositories.SubjectRepository;
+
 import com.tinbrains.backend.services.SubjectService;
 
+
 @RestController
-public class SubjectController
-		extends EntityController<SubjectService, SubjectRepository, SubjectConverter, _Subject, SubjectDTO> {
-	@Autowired
-	SubjectService ss;
+public class SubjectController {
+	private final SubjectService ss;
+	private final SubjectConverter converter;
 
-	public SubjectController(SubjectService service, SubjectConverter converter) {
-		super(service, converter);
+	public SubjectController(SubjectService ss, SubjectConverter converter) {
+		this.ss = ss;
+		this.converter = converter;
 	}
 
-	@Override
-	public SubjectDTO create(SubjectDTO entity) {
-		ss.create(converter.toEntity(entity));
-		return entity;
+	@PostMapping
+	@ResponseStatus(HttpStatus.CREATED)
+	public SubjectDTO create(@RequestBody SubjectDTO dto) {
+		_Subject saved = ss.create(converter.toEntity(dto));
+		return converter.toDTO(saved);
 	}
 
-	@Override
+	@GetMapping
 	public List<SubjectDTO> getAll() {
-		List<_Subject> subjects = ss.getAll();
-		return converter.toDTO(subjects);
+		return ss.getAll().stream().map(converter::toDTO).toList();
 	}
 
-	@Override
-	public SubjectDTO read(long id) {
-		_Subject subject = ss.read(id);
-		return converter.toDTO(subject);
+	@GetMapping("/{id}")
+	public SubjectDTO read(@PathVariable long id) {
+		return converter.toDTO(ss.read(id));
 	}
 
-	@Override
-	public SubjectDTO update(SubjectDTO entity) {
-		ss.update(converter.toEntity(entity));
-		return entity;
+	@PutMapping("/{id}")
+	public SubjectDTO update(@PathVariable Long id, @RequestBody SubjectDTO dto) {
+		_Subject updated = ss.update(converter.toEntity(dto), id);
+		return converter.toDTO(updated);
 	}
 
-	@Override
-	public void delete(long id) {
+	@DeleteMapping("/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void delete(@PathVariable long id) {
 		ss.delete(id);
 	}
 }

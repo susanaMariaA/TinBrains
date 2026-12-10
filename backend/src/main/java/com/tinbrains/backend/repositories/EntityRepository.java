@@ -1,10 +1,19 @@
 package com.tinbrains.backend.repositories;
 
-import java.util.HashMap;
+import java.util.List;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.repository.NoRepositoryBean;
+
+import com.tinbrains.backend.models.Work;
 import com.tinbrains.backend.models._Entity;
-import com.tinbrains.backend.utils.ICRUD;
 
-public abstract class EntityRepository<E extends _Entity> implements ICRUD<E> {
-	HashMap<Long, E> entityRepoHashMap = new HashMap<Long, E>();
+@NoRepositoryBean
+public interface EntityRepository<E extends _Entity> extends JpaRepository<E,Long>{
+	
+	List<Work> getAll();
+
+	E update(E e, Long id);
+
+	void delete(long id);
 }

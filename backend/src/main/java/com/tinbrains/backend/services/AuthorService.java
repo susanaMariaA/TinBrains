@@ -1,40 +1,40 @@
 package com.tinbrains.backend.services;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.stereotype.Service;
 
 import com.tinbrains.backend.models.Author;
 import com.tinbrains.backend.repositories.AuthorRepository;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @Service
-public class AuthorService extends EntityService<AuthorRepository, Author> {
-	@Autowired
-	AuthorRepository ar;
+public class AuthorService {
+    private final AuthorRepository repository;
 
-	@Override
-	public Author create(Author e) {
-		return ar.create(e);
-	}
+    public AuthorService(AuthorRepository repository) {
+        this.repository = repository;
+    }
 
-	@Override
-	public Author read(Long id) {
-		return ar.read(id);
-	}
+    public Author create(Author author) {
+        return repository.save(author);
+    }
 
-	@Override
-	public List<Author> getAll() {
-		return ar.getAll();
-	}
+    public Author read(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Author not found: " + id));
+    }
 
-	@Override
-	public Author update(Author e) {
-		return ar.update(e);
-	}
+    public List<Author> getAll() {
+        return repository.findAll();
+    }
+    
+    public Author update(Author author, Long id) {
+    	return repository.update(author, id);
+    }
 
-	@Override
-	public void delete(long id) {
-		ar.delete(id);
-	}
-
+    public void delete(Long id) {
+        repository.deleteById(id);
+    }
 }

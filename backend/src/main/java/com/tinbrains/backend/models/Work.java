@@ -5,6 +5,15 @@ import java.util.List;
 
 import com.tinbrains.backend.models.enums.WorkType;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+
+@Entity
 public class Work extends _Entity {
 	private String title;
 	private String _abstract;
@@ -18,18 +27,22 @@ public class Work extends _Entity {
 	private LocalDateTime updatedAt;
 
 	/* Relationships */
+	@Enumerated (EnumType.STRING)
 	private WorkType workType; /* Type of resource */
 
+	@OneToMany(mappedBy = "work", cascade = CascadeType.ALL)
 	private List<Author> authors;
-
+	@OneToOne(mappedBy = "work", cascade = CascadeType.ALL)
+	@JoinColumn(name = "publication_id", nullable = false)
 	private Publication publication; /*
 										 * Journal, conference, publisher, or other publication context, where
 										 * applicable
 										 */
+	@OneToMany(mappedBy = "work", cascade = CascadeType.ALL)
 	private List<WorkReference> references;
-
+	@OneToMany(mappedBy = "work", cascade = CascadeType.ALL)
 	private List<WorkFile> files;
-
+	@OneToMany(mappedBy = "work", cascade = CascadeType.ALL)
 	private List<_Subject> subjects;
 
 	/* Optional fields */

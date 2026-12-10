@@ -13,7 +13,7 @@ public interface ICRUDController<D extends EntityDTO> {
 
 	public D read(long id);
 
-	public D update(D entity);
+	public D update(D entityDTO, Long id);
 
 	public void delete(long id);
 }

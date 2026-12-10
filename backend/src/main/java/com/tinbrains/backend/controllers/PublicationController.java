@@ -1,52 +1,59 @@
 package com.tinbrains.backend.controllers;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.tinbrains.backend.models.Publication;
 import com.tinbrains.backend.models.DTOs.PublicationDTO;
 import com.tinbrains.backend.models.converters.PublicationConverter;
-import com.tinbrains.backend.repositories.PublicationRepository;
 import com.tinbrains.backend.services.PublicationService;
 
+
 @RestController
-public class PublicationController extends
-		EntityController<PublicationService, PublicationRepository, PublicationConverter, Publication, PublicationDTO> {
+public class PublicationController{
 
-	@Autowired
-	PublicationService ps;
+	private final PublicationService ps;
+	private final PublicationConverter converter;
 
-	public PublicationController(PublicationService service, PublicationConverter converter) {
-		super(service, converter);
+	public PublicationController(PublicationService ps, PublicationConverter converter) {
+		this.ps = ps;
+		this.converter = converter;
 	}
 
-	@Override
-	public PublicationDTO create(PublicationDTO entity) {
-		ps.create(converter.toEntity(entity));
-		return entity;
+	@PostMapping
+	@ResponseStatus(HttpStatus.CREATED)
+	public PublicationDTO create(@RequestBody PublicationDTO dto) {
+		Publication saved = ps.create(converter.toEntity(dto));
+		return converter.toDTO(saved);
 	}
 
-	@Override
+	@GetMapping
 	public List<PublicationDTO> getAll() {
-		List<Publication> publications = ps.getAll();
-		return converter.toDTO(publications);
+		return ps.getAll().stream().map(converter::toDTO).toList();
 	}
 
-	@Override
-	public PublicationDTO read(long id) {
-		Publication publication = ps.read(id);
-		return converter.toDTO(publication);
+	@GetMapping("/{id}")
+	public PublicationDTO read(@PathVariable long id) {
+		return converter.toDTO(ps.read(id));
 	}
 
-	@Override
-	public PublicationDTO update(PublicationDTO entity) {
-		ps.update(converter.toEntity(entity));
-		return entity;
+	@PutMapping("/{id}")
+	public PublicationDTO update(@PathVariable Long id, @RequestBody PublicationDTO dto) {
+		Publication updated = ps.update(converter.toEntity(dto), id);
+		return converter.toDTO(updated);
 	}
 
-	@Override
-	public void delete(long id) {
+	@DeleteMapping("/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void delete(@PathVariable long id) {
 		ps.delete(id);
 	}
 }
