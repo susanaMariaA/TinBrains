@@ -1,9 +1,16 @@
 package com.tinbrains.backend.models.DTOs;
 
-import com.tinbrains.backend.models._Entity;
+public class EntityDTO {
+	private Long id;
 
-public class EntityDTO extends _Entity {
 	EntityDTO() {
-		super();
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
 	}
 }

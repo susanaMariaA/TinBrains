@@ -11,11 +11,10 @@ public class WorkReference extends _Entity {
 	private String externalId;
 	private String source;
 	private Integer referenceOrder; /* Position in the original reference list */
-	private Long citingWorkId;
 	private Long citedWorkId;
 
 	@ManyToOne
-	@JoinColumn(name = "work_id", nullable = false)
+	@JoinColumn(name = "citing_work_id", nullable = false)
 	private Work work;
 
 	public WorkReference() {
@@ -23,14 +22,13 @@ public class WorkReference extends _Entity {
 	}
 
 	public WorkReference(String originalCitation, String doi, String externalId, String source, Integer referenceOrder,
-			Long citingWorkId, Long citedWorkId, Work work) {
+			Long citedWorkId, Work work) {
 		super();
 		this.originalCitation = originalCitation;
 		this.doi = doi;
 		this.externalId = externalId;
 		this.source = source;
 		this.referenceOrder = referenceOrder;
-		this.citingWorkId = citingWorkId;
 		this.citedWorkId = citedWorkId;
 		this.work=work;
 	}
@@ -75,19 +73,19 @@ public class WorkReference extends _Entity {
 		this.referenceOrder = referenceOrder;
 	}
 
-	public Long getCitingWorkId() {
-		return citingWorkId;
-	}
-
-	public void setCitingWorkId(Long citingWorkId) {
-		this.citingWorkId = citingWorkId;
-	}
-
 	public Long getCitedWorkId() {
 		return citedWorkId;
 	}
 
 	public void setCitedWorkId(Long citedWorkId) {
 		this.citedWorkId = citedWorkId;
+	}
+
+	public Work getWork() {
+		return work;
+	}
+
+	public void setWork(Work work) {
+		this.work = work;
 	}
 }

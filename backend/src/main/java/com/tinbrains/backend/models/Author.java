@@ -4,15 +4,20 @@ import java.util.List;
 
 import com.tinbrains.backend.models.enums.AuthorType;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Author extends _Entity {
 	private String name;
+	@ElementCollection
+	@CollectionTable(name = "author_alt_names", joinColumns = @JoinColumn(name = "author_id"))
+	@Column(name = "alt_name")
 	private List<String> altNames;
 	@Enumerated(EnumType.STRING)
 	private AuthorType type;
@@ -20,17 +25,12 @@ public class Author extends _Entity {
 	private String externalId; /* External identifier - e.g. Scopus Author ID, ResearcherID, etc. */
 	private String source; /* Source of the author information - e.g. Scopus, Web of Science, etc. */
 	private String externalUrl; /* External URL - e.g. personal website, institutional profile, etc. */
-
-	@ManyToOne
-	@JoinColumn (name="work_id", nullable = false)
-	private Work work;
-	
 	public Author() {
 		super();
 	}
 
 	public Author(String name, List<String> altNames, AuthorType type, String orcid, String externalId, String source,
-			String externalUrl, Work work) {
+			String externalUrl) {
 		super();
 		this.name = name;
 		this.altNames = altNames;
@@ -39,7 +39,6 @@ public class Author extends _Entity {
 		this.externalId = externalId;
 		this.source = source;
 		this.externalUrl = externalUrl;
-		this.work=work;
 	}
 
 	public String getName() {

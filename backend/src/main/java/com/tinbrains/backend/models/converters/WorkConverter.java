@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.ArrayList;
 
 import com.tinbrains.backend.models.Work;
+import com.tinbrains.backend.models.WorkFile;
+import com.tinbrains.backend.models.WorkReference;
 import com.tinbrains.backend.models.DTOs.WorkDTO;
 
 @Component
@@ -21,7 +23,6 @@ public class WorkConverter extends EntityConverter<Work, WorkDTO> {
 	@Override
 	public Work toEntity(WorkDTO dto) {
 		Work work = new Work();
-		work.setId(dto.getId());
 		work.setTitle(dto.getTitle());
 		work.set_Abstract(dto.get_abstract());
 		work.setDescription(dto.getDescription());
@@ -33,11 +34,15 @@ public class WorkConverter extends EntityConverter<Work, WorkDTO> {
 		work.setCreatedAt(dto.getCreatedAt());
 		work.setUpdatedAt(dto.getUpdatedAt());
 		work.setWorkType(dto.getWorkType());
-		work.setAuthors(ac.toEntity(dto.getAuthors()));
-		work.setPublication(pc.toEntity(dto.getPublication()));
-		work.setReferences(wc.toEntity(dto.getReferences()));
-		work.setFiles(wfc.toEntity(dto.getFiles()));
-		work.setSubjects(sc.toEntity(dto.getSubjects()));
+		work.setAuthors(dto.getAuthors() == null ? new ArrayList<>() : ac.toEntity(dto.getAuthors()));
+		work.setPublication(dto.getPublication() == null ? null : pc.toEntity(dto.getPublication()));
+		List<WorkReference> references = dto.getReferences() == null
+				? new ArrayList<>()
+				: wc.toEntity(dto.getReferences());
+		work.setReferences(references);
+		List<WorkFile> files = dto.getFiles() == null ? new ArrayList<>() : wfc.toEntity(dto.getFiles());
+		work.setFiles(files);
+		work.setSubjects(dto.getSubjects() == null ? new ArrayList<>() : sc.toEntity(dto.getSubjects()));
 		work.setDoi(dto.getDoi());
 		work.setIsbn(dto.getIsbn());
 
@@ -59,11 +64,11 @@ public class WorkConverter extends EntityConverter<Work, WorkDTO> {
 		dto.setCreatedAt(entity.getCreatedAt());
 		dto.setUpdatedAt(entity.getUpdatedAt());
 		dto.setWorkType(entity.getWorkType());
-		dto.setAuthors(ac.toDTO(entity.getAuthors()));
-		dto.setPublication(pc.toDTO(entity.getPublication()));
-		dto.setReferences(wc.toDTO(entity.getReferences()));
-		dto.setFiles(wfc.toDTO(entity.getFiles()));
-		dto.setSubjects(sc.toDTO(entity.getSubjects()));
+		dto.setAuthors(entity.getAuthors() == null ? new ArrayList<>() : ac.toDTO(entity.getAuthors()));
+		dto.setPublication(entity.getPublication() == null ? null : pc.toDTO(entity.getPublication()));
+		dto.setReferences(entity.getReferences() == null ? new ArrayList<>() : wc.toDTO(entity.getReferences()));
+		dto.setFiles(entity.getFiles() == null ? new ArrayList<>() : wfc.toDTO(entity.getFiles()));
+		dto.setSubjects(entity.getSubjects() == null ? new ArrayList<>() : sc.toDTO(entity.getSubjects()));
 		dto.setDoi(entity.getDoi());
 		dto.setIsbn(entity.getIsbn());
 		

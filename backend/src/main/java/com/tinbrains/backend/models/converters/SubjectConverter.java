@@ -15,7 +15,6 @@ public class SubjectConverter extends EntityConverter<_Subject, SubjectDTO> {
 	@Override
 	public _Subject toEntity(SubjectDTO dto) {
 		_Subject entity = new _Subject();
-		entity.setId(dto.getId());
 		entity.setName(dto.getName());
 		entity.setDescription(dto.getDescription());
 		entity.setExternalId(dto.getExternalId());

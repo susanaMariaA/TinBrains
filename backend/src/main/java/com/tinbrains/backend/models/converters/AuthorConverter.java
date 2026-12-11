@@ -35,7 +35,6 @@ public class AuthorConverter extends EntityConverter<Author, AuthorDTO> {
 	@Override
 	public Author toEntity(AuthorDTO dto) {
 		Author entity = new Author();
-		entity.setId(dto.getId());
 		entity.setName(dto.getName());
 		entity.setAltNames(dto.getAltNames());
 		entity.setType(dto.getType());

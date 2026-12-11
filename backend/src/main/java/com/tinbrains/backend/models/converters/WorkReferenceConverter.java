@@ -15,13 +15,11 @@ public class WorkReferenceConverter extends EntityConverter<WorkReference, WorkR
 	@Override
 	public WorkReference toEntity(WorkReferenceDTO dto) {
 		WorkReference entity = new WorkReference();
-		entity.setId(dto.getId());
 		entity.setOriginalCitation(dto.getOriginalCitation());
 		entity.setDoi(dto.getDoi());
 		entity.setExternalId(dto.getExternalId());
 		entity.setSource(dto.getSource());
 		entity.setReferenceOrder(dto.getReferenceOrder());
-		entity.setCitingWorkId(dto.getCitingWorkId());
 		entity.setCitedWorkId(dto.getCitedWorkId());
 		return entity;
 	}
@@ -35,7 +33,7 @@ public class WorkReferenceConverter extends EntityConverter<WorkReference, WorkR
 		dto.setExternalId(entity.getExternalId());
 		dto.setSource(entity.getSource());
 		dto.setReferenceOrder(entity.getReferenceOrder());
-		dto.setCitingWorkId(entity.getCitingWorkId());
+		dto.setCitingWorkId(entity.getWork() == null ? null : entity.getWork().getId());
 		dto.setCitedWorkId(entity.getCitedWorkId());
 		return dto;
 	}

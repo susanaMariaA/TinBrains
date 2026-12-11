@@ -134,4 +134,12 @@ public class WorkFile extends _Entity {
 	public void setExternalUrl(String externalUrl) {
 		this.externalUrl = externalUrl;
 	}
+
+	public Work getWork() {
+		return work;
+	}
+
+	public void setWork(Work work) {
+		this.work = work;
+	}
 }

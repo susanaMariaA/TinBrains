@@ -10,8 +10,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 
 @Entity
 public class Work extends _Entity {
@@ -27,13 +29,14 @@ public class Work extends _Entity {
 	private LocalDateTime updatedAt;
 
 	/* Relationships */
-	@Enumerated (EnumType.STRING)
+	@Enumerated(EnumType.STRING)
 	private WorkType workType; /* Type of resource */
 
-	@OneToMany(mappedBy = "work", cascade = CascadeType.ALL)
+	@ManyToMany(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+	@JoinTable(name = "work_authors", joinColumns = @JoinColumn(name = "work_id"), inverseJoinColumns = @JoinColumn(name = "author_id"))
 	private List<Author> authors;
-	@OneToOne(mappedBy = "work", cascade = CascadeType.ALL)
-	@JoinColumn(name = "publication_id", nullable = false)
+	@ManyToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+	@JoinColumn(name = "publication_id")
 	private Publication publication; /*
 										 * Journal, conference, publisher, or other publication context, where
 										 * applicable
@@ -42,7 +45,8 @@ public class Work extends _Entity {
 	private List<WorkReference> references;
 	@OneToMany(mappedBy = "work", cascade = CascadeType.ALL)
 	private List<WorkFile> files;
-	@OneToMany(mappedBy = "work", cascade = CascadeType.ALL)
+	@ManyToMany(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+	@JoinTable(name = "work_subjects", joinColumns = @JoinColumn(name = "work_id"), inverseJoinColumns = @JoinColumn(name = "subject_id"))
 	private List<_Subject> subjects;
 
 	/* Optional fields */
@@ -73,8 +77,8 @@ public class Work extends _Entity {
 		this.workType = workType;
 		this.authors = authors;
 		this.publication = publication;
-		this.references = references;
-		this.files = files;
+		setReferences(references);
+		setFiles(files);
 		this.subjects = subjects;
 
 		this.doi = doi;
@@ -193,6 +197,9 @@ public class Work extends _Entity {
 
 	public void setReferences(List<WorkReference> references) {
 		this.references = references;
+		if (references != null) {
+			references.forEach(reference -> reference.setWork(this));
+		}
 	}
 
 	public List<WorkFile> getFiles() {
@@ -201,6 +208,9 @@ public class Work extends _Entity {
 
 	public void setFiles(List<WorkFile> files) {
 		this.files = files;
+		if (files != null) {
+			files.forEach(file -> file.setWork(this));
+		}
 	}
 
 	public List<_Subject> getSubjects() {

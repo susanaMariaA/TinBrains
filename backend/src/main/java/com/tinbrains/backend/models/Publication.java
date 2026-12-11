@@ -4,26 +4,39 @@ import java.util.List;
 
 import com.tinbrains.backend.models.enums.PublicationType;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.JoinColumn;
 
 @Entity
 public class Publication extends _Entity {
 	private String title;
-	
-	@Enumerated (EnumType.STRING)
+
+	@Enumerated(EnumType.STRING)
 	private PublicationType type;
+	@ElementCollection
+	@CollectionTable(name = "publication_issns", joinColumns = @JoinColumn(name = "publication_id"))
+	@Column(name = "issn")
 	private List<String> issn; /* ISSN identifiers - International Standard Serial Number */
-	private String issnl; /* ISSNL identifier - International Standard Serial Number for the electronic version of a serial publication */
+	private String issnl; /*
+							 * ISSNL identifier - International Standard Serial Number for the electronic
+							 * version of a serial publication
+							 */
 	private String publisher;
 	private String description;
 	private String homepageUrl; /* URL of the publication's homepage */
-	private Boolean isOpenAccess; /* Indicates whether the publication is open access or not. Open access publications are freely available to the public without subscription or payment. */
+	private Boolean isOpenAccess; /*
+									 * Indicates whether the publication is open access or not. Open access
+									 * publications are freely available to the public without subscription or
+									 * payment.
+									 */
 	private String externalId;
 	private String source;
 	private String externalUrl;
-	
 
 	public Publication() {
 		super();
@@ -132,6 +145,14 @@ public class Publication extends _Entity {
 
 	public void setExternalUrl(String externalUrl) {
 		this.externalUrl = externalUrl;
+	}
+
+	public Boolean getIsOpenAccess() {
+		return isOpenAccess;
+	}
+
+	public void setIsOpenAccess(Boolean isOpenAccess) {
+		this.isOpenAccess = isOpenAccess;
 	}
 
 }
