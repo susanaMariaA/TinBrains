@@ -30,10 +30,12 @@ public class WorkFileService{
 	}
 
 	public WorkFile update(WorkFile workFile, Long id) {
-		return repository.update(workFile, id);
+		read(id);
+		workFile.setId(id);
+		return repository.save(workFile);
 	}
 
 	public void delete(Long id) {
-		repository.delete(id);
+		repository.deleteById(id);
 	}
 }

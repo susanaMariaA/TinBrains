@@ -30,10 +30,12 @@ public class SubjectService{
 	}
 
 	public _Subject update(_Subject Subject, Long id) {
-		return repository.update(Subject, id);
+		read(id);
+		Subject.setId(id);
+		return repository.save(Subject);
 	}
 
 	public void delete(Long id) {
-		repository.delete(id);
+		repository.deleteById(id);
 	}
 }

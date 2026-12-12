@@ -31,10 +31,12 @@ public class WorkService {
 	}
 	
 	public Work update(Work work,Long id) {
-		return repository.update(work, id);
+		read(id);
+		work.setId(id);
+		return repository.save(work);
 	}
 	
 	public void delete(Long id) {
-		repository.delete(id);
+		repository.deleteById(id);
 	}
 }

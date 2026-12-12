@@ -30,10 +30,12 @@ public class PublicationService {
 	}
 
 	public Publication update(Publication publication, Long id) {
-		return repository.update(publication, id);
+		read(id);
+		publication.setId(id);
+		return repository.save(publication);
 	}
 
 	public void delete(Long id) {
-		repository.delete(id);
+		repository.deleteById(id);
 	}
 }

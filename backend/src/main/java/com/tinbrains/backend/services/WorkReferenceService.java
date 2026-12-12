@@ -30,10 +30,12 @@ public class WorkReferenceService{
 	}
 
 	public WorkReference update(WorkReference workReference, Long id) {
-		return repository.update(workReference, id);
+		read(id);
+		workReference.setId(id);
+		return repository.save(workReference);
 	}
 
 	public void delete(Long id) {
-		repository.delete(id);
+		repository.deleteById(id);
 	}
 }

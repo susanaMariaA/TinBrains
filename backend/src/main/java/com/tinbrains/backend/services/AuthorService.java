@@ -31,7 +31,9 @@ public class AuthorService {
     }
     
     public Author update(Author author, Long id) {
-    	return repository.update(author, id);
+        read(id);
+        author.setId(id);
+        return repository.save(author);
     }
 
     public void delete(Long id) {
