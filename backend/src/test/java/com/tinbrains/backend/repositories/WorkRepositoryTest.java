@@ -52,7 +52,7 @@ class WorkRepositoryTest {
 	}
 	
 	@Autowired
-	private EntityManager entityManager; //to flush and clear persistence context
+	private EntityManager entityManager; //to flush/clear/reload persistence context
 
 	@Test
 	void updatesWork() {
