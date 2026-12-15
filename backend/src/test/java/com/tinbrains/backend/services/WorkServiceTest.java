@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -24,8 +25,7 @@ import com.tinbrains.backend.repositories.WorkRepository;
 
 import jakarta.persistence.EntityNotFoundException;
 
-
-public class WorkServiceTest {
+class WorkServiceTest {
 	@Mock
 	@ExtendWith(MockitoExtension.class)
 	private WorkRepository repository;
@@ -94,18 +94,20 @@ public class WorkServiceTest {
 	        verify(repository).save(updated);
 	    }
 	 
-//	@Test
-//	void getAllWorks() {
-//
-//	}
-//
-//	@Test
-//	void updateWork() {
-//
-//	}
-//
-//	@Test
-//	void deleteWork() {
-//		// deleteById
-//	}
+	 @Test
+	 void updateThrowsWhenWorkIsMissing() {
+		 Long id=99L;
+		 when(repository.findById(id)).thenReturn(Optional.empty());
+		 
+		 assertThrows(EntityNotFoundException.class, ()->service.update(new Work(), id));
+		 
+		 verify(repository, never()).save(any(Work.class));
+	 }
+	 
+	 @Test
+	 void deleteUsesRepositoryDeleteById() {
+		 Long id=1L;
+		 service.delete(id);
+		 verify(repository).deleteById(id);
+	 }
 }

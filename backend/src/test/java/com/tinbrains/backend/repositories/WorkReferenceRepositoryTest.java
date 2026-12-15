@@ -15,14 +15,14 @@ import com.tinbrains.backend.models.WorkReference;
 import com.tinbrains.backend.models.enums.WorkType;
 
 @DataJpaTest
-public class WorkReferenceRepositoryTest {
+class WorkReferenceRepositoryTest {
 	@Autowired
 	WorkReferenceRepository repository;
 	@Autowired
 	WorkRepository workRepository;
 
 	@Test // validates if all References are attached to works
-	public void doAllHaveWork() {
+	void doAllHaveWork() {
 		Work savedWork = workRepository.save(makeWork("Test Work"));
 
 		List<WorkReference> References = List.of(makeReference("reference1", savedWork),

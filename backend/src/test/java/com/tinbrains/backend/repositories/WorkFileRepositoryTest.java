@@ -15,14 +15,14 @@ import com.tinbrains.backend.models.WorkFile;
 import com.tinbrains.backend.models.enums.WorkType;
 
 @DataJpaTest
-public class WorkFileRepositoryTest {
+class WorkFileRepositoryTest {
 	@Autowired
 	WorkFileRepository repository;
 	@Autowired
 	WorkRepository workRepository;
 
 	@Test // validates if all files are attached to works
-	public void doAllHaveWork() {
+	void doAllHaveWork() {
 		Work savedWork = workRepository.save(makeWork("Test Work"));
 
 		List<WorkFile> files = List.of(makeFile("Full text PDF", savedWork), makeFile("Supplementary data", savedWork));

@@ -16,20 +16,13 @@ import com.tinbrains.backend.repositories.WorkRepository;
 import jakarta.persistence.EntityManager;
 
 @DataJpaTest
-public class WorkTest {
+class WorkTest {
 	@Autowired
 	private EntityManager entityManager;
 	@Autowired
 	private WorkRepository repository;
 
-//	WorkReference reference = new WorkReference("Smith (2024), Example title", "10.5678/cited", "reference-123",
-//			"Crossref", 1, null, // citedWorkId is a plain ID
-//			work);
-//
-//	WorkFile file = new WorkFile("Full text PDF", "https://example.com/paper.pdf", "PDF", "application/pdf", 512_000L,
-//			"v1", "CC BY 4.0", true, "file-123", "Test source", "https://example.com/paper.pdf", work);
-
-	@Test
+	@Test // test generated Id
 	void generatesAndPersistsWorkId() {
 		Work saved = repository.saveAndFlush(makeWork("Test Work"));
 		Long generatedId = saved.getId();
@@ -43,16 +36,7 @@ public class WorkTest {
 
 	}
 
-//	@Test
-//	public void setRef() {
-//		work.setReferences(List.of(reference));
-//		
-//	}
-//
-//	@Test
-//	public void setFile() {
-//		work.setFiles(List.of(file));
-//	}
+
 	Work makeWork(String title) {
 		return new Work("Test Work", "A sample abstract", "A sample description", LocalDateTime.of(2024, 1, 15, 0, 0),
 				"en", "Test source", "work-123", "https://example.com/work", LocalDateTime.now(), LocalDateTime.now(),
