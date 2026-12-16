@@ -1,13 +1,11 @@
 server:
   port: 8081
-spring:
-  application:
-    name: tinbrains
 
+spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/tinbrains_db
     username: tinbrains_user
-    password: ${DB_PASSWORD}
+    password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
