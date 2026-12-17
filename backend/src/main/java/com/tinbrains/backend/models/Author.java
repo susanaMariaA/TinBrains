@@ -11,10 +11,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
 
 @Entity
 public class Author extends _Entity {
 	private String name;
+	@ManyToMany(mappedBy = "authors")
+	private List<Work> works;
 	@ElementCollection
 	@CollectionTable(name = "author_alt_names", joinColumns = @JoinColumn(name = "author_id"))
 	@Column(name = "alt_name")
@@ -30,7 +33,7 @@ public class Author extends _Entity {
 	}
 
 	public Author(String name, List<String> altNames, AuthorType type, String orcid, String externalId, String source,
-			String externalUrl) {
+			String externalUrl, List<Work> works) {
 		super();
 		this.name = name;
 		this.altNames = altNames;
@@ -39,6 +42,7 @@ public class Author extends _Entity {
 		this.externalId = externalId;
 		this.source = source;
 		this.externalUrl = externalUrl;
+		this.works=works;
 	}
 
 	public String getName() {
@@ -95,6 +99,14 @@ public class Author extends _Entity {
 
 	public void setExternalUrl(String externalUrl) {
 		this.externalUrl = externalUrl;
+	}
+
+	public List<Work> getWorks() {
+		return works;
+	}
+
+	public void setWorks(List<Work> works) {
+		this.works = works;
 	}
 
 }
